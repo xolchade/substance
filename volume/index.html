@@ -66,7 +66,7 @@ h1,h2,h3,p{margin:0}
 .tb{height:36px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;background:none;color:#fff;padding:0 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background-color .15s}
 .tb:hover{background:rgba(255,255,255,.14)}
 .tb b{font-variant-numeric:tabular-nums}
-body.ro #chg,body.ro .pen{display:none!important}
+body.ro .pen{display:none!important}
 
 /* ---------- шапка раздела ---------- */
 .hero{color:#fff}
@@ -96,7 +96,13 @@ body.ro #chg,body.ro .pen{display:none!important}
 /* ---------- карта ---------- */
 .map{position:relative;max-width:1280px;margin:0 auto;padding:28px 24px 96px}
 svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 270px minmax(0,1fr);column-gap:72px;align-items:center;padding:28px 0}
+.row{position:relative;display:grid;grid-template-columns:290px minmax(0,1fr);column-gap:84px;align-items:start;padding:26px 0}
+.col.l{display:none}
+.col.r>.n{display:flex;align-items:center;gap:12px;text-align:left;width:min(100%,600px)}
+.col.r>.n.addn{justify-content:center}
+.n .no{flex:none;display:grid;place-items:center;width:28px;height:24px;padding:0;border-radius:999px;background:#fff;color:var(--blue);font:700 12px/1 var(--fb);font-style:normal;font-variant-numeric:tabular-nums}
+.n.main .no{display:inline-grid;margin-right:10px;vertical-align:middle;background:rgba(255,255,255,.2);color:inherit}
+.n.main{text-align:left}
 .col{display:flex;flex-direction:column;gap:10px;min-width:0}
 .col.l{align-items:flex-end}.col.r{align-items:flex-start}
 .n{position:relative;font:500 15px/1.3 var(--fb);text-align:center;border:0;border-radius:22px;padding:11px 18px;background:var(--tint);color:var(--ink);width:min(100%,340px);transition:background-color .15s,box-shadow .15s}
@@ -106,7 +112,7 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .n.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--focus)}
 .n .tm{display:block;font-size:12.5px;font-weight:600;color:var(--muted2);margin-bottom:2px;font-variant-numeric:tabular-nums}
 .n.life{background:var(--soft);color:var(--muted)}.n.life:hover{background:var(--soft-h)}
-.steps{display:flex;flex-direction:column;gap:8px;padding-left:28px;width:min(100%,340px)}
+.steps{display:flex;flex-direction:column;gap:8px;padding-left:28px;width:min(100%,600px)}
 .n.st{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;padding:8px 14px 8px 44px;font-size:14.5px;width:100%;border-radius:18px}
 .n.st:hover{background:var(--tint)}
 .n.st b{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px/26px var(--fb);text-align:center;font-variant-numeric:tabular-nums}
@@ -205,8 +211,6 @@ body.open .pn{transform:none;visibility:visible}body.open .scrim{opacity:1;point
 .btools .rm{height:40px;padding:0 16px;border:1.5px solid #C2462A;color:#A93A20;border-radius:999px;background:#fff;font-weight:600;margin-left:auto;transition:background-color .15s,color .15s}
 .btools .rm:hover,.btools .rm.sure{background:#C2462A;color:#fff}
 body.ro .del,body.ro .subadd,body.ro .add,body.ro .btools,body.ro .addn{display:none!important}
-dialog.edl{width:min(720px,calc(100vw - 32px));max-height:min(80vh,760px);border:0;border-radius:28px;padding:0;color:var(--ink);box-shadow:0 30px 80px rgba(13,19,29,.35)}
-dialog.edl::backdrop{background:rgba(13,19,29,.45)}
 .edh{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
 .edh h2{font:700 20px/1.2 var(--fh);text-transform:uppercase;color:var(--blue);flex:1}
 .edb{padding:4px 22px 22px;display:flex;flex-direction:column}
@@ -289,6 +293,7 @@ body.open .pb.anim .links>.go,body.open .pb.anim .list>li{animation:vuIn .35s va
 }
 @media (max-width:900px){
   .row{grid-template-columns:1fr;row-gap:10px;padding:18px 0}
+  .col.r>.n{width:100%}
   .n.main{width:min(100%,360px);order:-1}.col.l{order:1}.col.r{order:2}
   .col.l,.col.r{align-items:stretch;padding-left:34px}
   .n{width:100%}.steps{width:100%}
@@ -325,7 +330,6 @@ body.open .pb.anim .links>.go,body.open .pb.anim .list>li{animation:vuIn .35s va
     <span class="brand"><span class="logo" role="img" aria-label="100 Лидеров"></span><span>Объём работы</span></span>
     <nav class="tabs" role="tablist" aria-label="Разделы" id="tabs"></nav>
     <div class="tools"><span class="sync" id="sync" role="status"><i></i><span>Загрузка…</span></span>
-      <button class="tb" id="chg" type="button"></button>
       <button class="tb" id="logout" type="button" aria-label="Выйти"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Выйти</span></button></div>
   </div></header>
   <section class="hero dots"><span class="orb o1" aria-hidden="true"><i></i></span><span class="orb o2" aria-hidden="true"><i></i></span><span class="orb o3" aria-hidden="true"><i></i></span><div class="hero-in"><div><h1 id="ttl"></h1><div class="intro" id="intro"></div></div><div id="top"></div></div></section>
@@ -342,7 +346,7 @@ body.open .pb.anim .links>.go,body.open .pb.anim .list>li{animation:vuIn .35s va
   <div class="pf"><button id="pprev" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span>Назад</span></button><button id="pnext" type="button"><span>Дальше</span><svg class="ic" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
 </aside>
 <button class="pen" id="pen" type="button" title="Редактировать" aria-label="Редактировать"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-<dialog class="edl" id="edl" aria-labelledby="edlt"><div class="edh"><h2 id="edlt">Правки</h2><button class="ib" id="edlx" type="button" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="edb" id="edb"></div></dialog>
+
 
 <script>
 'use strict';
@@ -385,7 +389,7 @@ async function openApp(raw,u,data,sraw){
   RO=!sraw;SKEY=sraw?await crypto.subtle.importKey('raw',sraw,'AES-GCM',false,['decrypt']):null;
   document.body.classList.toggle('ro',RO);
   data=data||await getJSON('data.enc.json');RAW=await decJSON(data);
-  DOC={depts:structuredClone(RAW.depts),log:[]};PEND=[];
+  DOC={depts:structuredClone(RAW.depts),ids:[]};PEND=[];
   const loc=await readLocal();if(loc&&loc.doc){DOC=loc.doc;PEND=loc.pend||[]}
   $('#login').classList.add('hidden');$('#app').classList.remove('hidden');
   const t=ss.g('vol.tab');TAB=t&&(t==='all'||DOC.depts[t])?t:'all';
@@ -416,7 +420,7 @@ function applyOp(doc,op){const D=doc.depts[op.t];if(!D)return false;
   return false}
 const inverse=op=>op.k==='rep'?{k:'rep',t:op.t,p:op.p,i:op.i,o:op.v,v:op.o}:op.k==='set'?{k:'set',t:op.t,p:op.p,o:op.v,v:op.o}:op.k==='ins'?{k:'del',t:op.t,p:op.p,i:op.i,val:op.val}:op.k==='del'?{k:'ins',t:op.t,p:op.p,i:op.i,val:op.val}:{k:'mv',t:op.t,from:op.to,fi:op.ti,to:op.from,ti:op.fi,val:op.val};
 function doOp(op,after){op.a=USER;op.ts=Date.now();op.id=op.ts.toString(36)+Math.random().toString(36).slice(2,7);
-  if(!applyOp(DOC,op)){refresh();syncSt('Правка не применилась — обновите страницу','bad');return false}DOC.log.push(op);PEND.push(op);refresh();if(after)after();if($('#edl').open)drawLog();persist();return true}
+  if(!applyOp(DOC,op)){refresh();syncSt('Правка не применилась — обновите страницу','bad');return false}PEND.push(op);refresh();if(after)after();persist();return true}
 
 /* ---------- подсчёт объёма ---------- */
 const cItem=it=>typeof it==='string'?1:it.sub?it.sub.length:1;
@@ -465,17 +469,15 @@ function renderDept(t){
   $('#ttl').innerHTML=E(t,'dept');
   NODES=nodesOf(t);
   $('#rows').innerHTML=D.P.map((p,i)=>{
-    let L=[],R=[];
-    if(p.days)R=p.days.map((d,j)=>j);
-    else{const fl=p.b.map((b,j)=>j).filter(j=>p.b[j].flow),rest=p.b.map((b,j)=>j).filter(j=>!p.b[j].flow);if(fl.length){R=fl;L=rest}else rest.forEach((j,k)=>(k%2?R:L).push(j))}
+    const L=[],R=p.days?p.days.map((d,j)=>j):p.b.map((b,j)=>j);let no=0;
     const node=j=>{
-      if(p.days){const d=p.days[j];return d.t.trim()?`<button class="n" type="button" data-id="y${i}-${j}">${esc(d.t)}</button>`:''}
+      if(p.days){const d=p.days[j];return d.t.trim()?`<button class="n" type="button" data-id="y${i}-${j}"><i class="no">${++no}</i><span>${esc(d.t)}</span></button>`:''}
       const b=p.b[j];if(!b.t.trim())return '';
-      const head=`<button class="n" type="button" data-id="b${i}-${j}">${esc(b.t)}</button>`;
+      const head=`<button class="n" type="button" data-id="b${i}-${j}"><i class="no">${++no}</i><span>${esc(b.t)}</span></button>`;
       return b.flow?head+`<div class="steps">${(D.FLOW||[]).map((s,x)=>`<button class="n st" type="button" data-id="s${x}"><b>${x+1}</b>${esc(s.t)}</button>`).join('')}<button class="n st ex" type="button" data-id="x">Отказ, самоотказ и другие выходы</button></div>`:head};
-    const addN=c=>p.days||RO?'':`<button class="n addn ${c}" type="button" data-addb="${i}">${ic('plus')} Добавить блок</button>`,toL=L.length<=R.length;
-    return `<section class="row" aria-label="${esc(p.t)}"><div class="col l">${L.map(node).join('')}${toL?addN('dsk'):''}</div>
-      <button class="n main" type="button" data-id="p${i}">${esc(p.t)}</button><div class="col r">${R.map(node).join('')}${toL?'':addN('dsk')}${addN('mob')}</div></section>`}).join('');
+    const addN=()=>p.days||RO?'':`<button class="n addn" type="button" data-addb="${i}">${ic('plus')} Добавить блок</button>`;
+    return `<section class="row" aria-label="${esc(p.t)}"><div class="col l"></div>
+      <button class="n main" type="button" data-id="p${i}"><i class="no">${i+1}</i>${esc(p.t)}</button><div class="col r">${R.map(node).join('')}${addN()}</div></section>`}).join('');
 }
 
 function renderAll(){
@@ -488,9 +490,9 @@ function renderAll(){
   $('#intro').innerHTML=`<p>Совокупный объём работы ${({3:'трёх',4:'четырёх',5:'пяти'})[DEP.length]||DEP.length} отделов лидерской программы. Подробная карта каждого отдела — во вкладках ${DEP.map(t=>ABBR[t]).join(', ').replace(/, ([^,]*)$/,' и $1')}.</p><div class="kp"><div><b>${DEP.length}</b><span>${plural(DEP.length,'отдел','отдела','отделов')}</span></div><div><b>${sum('S')}</b><span>этапов работы</span></div><div><b>${sum('B')}</b><span>направлений</span></div><div><b>${nRows}</b><span>пунктов расписания программы</span></div><div><b>${sum('T')}</b><span>действий и задач</span></div>${(()=>{const ok=DEP.filter(t=>DD[t].staff&&num(DD[t].staff.fact)!=null&&num(DD[t].staff.need)!=null);if(!ok.length)return '';const f=ok.reduce((a,t)=>a+num(DD[t].staff.fact),0),n=ok.reduce((a,t)=>a+num(DD[t].staff.need),0);return `<div><b>${f} / ${n}</b><span>сотрудников${ok.length<DEP.length?' '+ok.map(t=>ABBR[t]).join(', '):''}: факт / потребность</span></div>`})()}</div>`;
   $('#ttl').textContent='Программа по трудоустройству «100 Лидеров»';
   NODES=[];tot.forEach(({t,D})=>{NODES.push({k:'d',t});D.P.forEach((p,i)=>NODES.push({k:'g',t,i}))});
-  $('#rows').innerHTML=tot.map(({t,D})=>{const L=[],R=[],hasDay=D.P.some(p=>p.days);D.P.forEach((p,i)=>(hasDay?(p.days?R:L):(i%2?R:L)).push(i));
-    const node=i=>{const p=D.P[i],n=cPhase(D,p);return p.t.trim()?`<button class="n" type="button" data-id="g-${t}-${i}">${esc(p.t)}</button>`:''};
-    return `<section class="row" aria-label="${esc(D.dept)}"><div class="col l">${L.map(node).join('')}</div>
+  $('#rows').innerHTML=tot.map(({t,D})=>{const R=D.P.map((p,i)=>i);
+    const node=i=>{const p=D.P[i],n=cPhase(D,p);return p.t.trim()?`<button class="n" type="button" data-id="g-${t}-${i}"><i class="no">${i+1}</i><span>${esc(p.t)}</span></button>`:''};
+    return `<section class="row" aria-label="${esc(D.dept)}"><div class="col l"></div>
       <button class="n main d-${t}" type="button" data-id="d-${t}">${esc(D.dept)}</button><div class="col r">${R.map(node).join('')}</div></section>`}).join('');
 }
 
@@ -503,10 +505,9 @@ function wires(){
   const rows=$$('#rows .row');
   svg.innerHTML=rows.map((row,k)=>{const m=mains[k],dot=[];
     const solid=k===0?`M${sx(m)} 0V${m.t}`:`M${sx(mains[k-1])} ${mains[k-1].b}V${m.t}`;
-    row.querySelectorAll('.col>.n:not(.addn)').forEach(n=>{const s=r(n);
-      if(s.l>=m.r-1){const dx=(s.l-m.r)/2;dot.push(`M${m.r} ${m.cy}C${m.r+dx} ${m.cy} ${s.l-dx} ${s.cy} ${s.l} ${s.cy}`)}
-      else if(s.r<=m.l+1){const dx=(m.l-s.r)/2;dot.push(`M${m.l} ${m.cy}C${m.l-dx} ${m.cy} ${s.r+dx} ${s.cy} ${s.r} ${s.cy}`)}
-      else{const x=m.l+16;dot.push(`M${x} ${m.b}V${s.cy}H${s.l}`)}});
+    const ns=[...row.querySelectorAll('.col>.n:not(.addn)')].map(r);
+    if(ns.length){if(ns[0].l>=m.r-1){const bx=m.r+(ns[0].l-m.r)/2,last=ns[ns.length-1].cy;dot.push(`M${m.r} ${m.cy}H${bx}`);dot.push(`M${bx} ${Math.min(m.cy,ns[0].cy)}V${Math.max(m.cy,last)}`);ns.forEach(s=>dot.push(`M${bx} ${s.cy}H${s.l}`))}
+      else{const x=m.l+16;ns.forEach(s=>dot.push(`M${x} ${m.b}V${s.cy}H${s.l}`))}}
     row.querySelectorAll('.steps').forEach(st=>{const h=r(st.previousElementSibling),x=h.l+14;st.querySelectorAll('.n').forEach(n=>{const s=r(n);dot.push(`M${x} ${h.b}V${s.cy}H${s.l}`)})});
     const st=row.classList.contains('done')?'in done':row.classList.contains('in')?'in':'';
     return `<g class="wg ${st}" data-k="${k}"><path class="sp" pathLength="1" d="${solid}" fill="none" stroke="var(--blue)" stroke-width="3"/>${dot.length?`<path class="dp" d="${dot.join('')}" fill="none" stroke="var(--blue)" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>`:''}</g>`}).join('');
@@ -626,7 +627,7 @@ function addBlock(i){if(RO)return;const t=TAB,p=`P.${i}.b`,j=getP(DD[t],p).lengt
   doOp({k:'ins',t,p,i:j,val:{t:'Новый блок',items:[]}},()=>{openNode(`b${i}-${j}`);const el=$('#pt span');if(el)startEdit(el)})}
 $('#px').onclick=()=>closePanel();$('#scrim').onclick=()=>closePanel();
 $('#pprev').onclick=()=>cur>0&&openNode(idOf(NODES[cur-1]));$('#pnext').onclick=()=>cur<NODES.length-1&&openNode(idOf(NODES[cur+1]));
-document.addEventListener('keydown',e=>{if(editing||!document.body.classList.contains('open')||$('#edl').open)return;
+document.addEventListener('keydown',e=>{if(editing||!document.body.classList.contains('open'))return;
   if(e.key==='Escape')closePanel();else if(e.key==='ArrowRight')$('#pnext').click();else if(e.key==='ArrowLeft')$('#pprev').click()});
 
 /* ---------- редактирование по карандашу ---------- */
@@ -656,27 +657,11 @@ function setEdit(t,k,v,o){
 function refresh(){const id=curId,open=document.body.classList.contains('open');ANIM=false;render();if(open&&id)openNode(id,true)}
 
 /* ---------- журнал правок ---------- */
-const canRevert=op=>{if(op.hist||op.rev||DOC.log.some(x=>x.rev===op.id))return false;if(op.k==='set')return getP(DOC.depts[op.t],op.p)===op.v;return applyOp(structuredClone(DOC),inverse(op))};
-const label=v=>typeof v==='string'?v:v&&v.t!=null?v.t:'';
-function paintChg(){$('#chg').innerHTML=`${ic('hist')}Правки <b>${DOC?DOC.log.length:0}</b>`}
-function drawLog(){
-  const L=DOC.log.slice(-300).reverse();
-  $('#edb').innerHTML=L.length?L.map(op=>{const w=`${ABBR[op.t]} · ${esc(op.a||'')} · ${new Date(op.ts).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}${op.rev?' · возврат':''}`;
-    const body=op.k==='set'?`<span class="o">${esc(op.o||'')}</span><span class="nv${op.v?'':' e'}">${op.v?esc(op.v):'Скрыто (текст удалён)'}</span>`
-      :op.k==='rep'?(op.note?`<span class="nv add-t">${esc(op.note)}: ${esc(Array.isArray(op.v)?(op.v[0]+' '+op.v[1]):label(op.v))}</span>`:`<span class="nv add-t">Добавлен подпункт: ${esc(label(op.v)||'')} → ${esc((op.v.sub||[]).slice(-1)[0]||'')}</span>`)
-      :op.k==='ins'?`<span class="nv add-t">Добавлено: ${esc(label(op.val))}</span>`:op.k==='del'?`<span class="nv e">Удалено: ${esc(label(op.val))}</span>`
-      :`<span class="nv">Перенесён блок «${esc(label(op.val))}» в этап «${esc(getP(DD[op.t],op.to.replace(/\.b$/,'.t'))||'')}»</span>`;
-    const ok=canRevert(op);return `<div class="er"><span class="w">${w}</span>${body}<button type="button" data-id="${op.id||''}" ${ok?'':'disabled title="Эту правку нельзя вернуть автоматически"'}>Вернуть</button></div>`}).join('')
-    :'<p class="none">Правок пока нет. Откройте любой блок на карте, наведите на текст в панели справа и нажмите на карандаш.</p>';
-  $$('#edb [data-id]').forEach(b=>b.onclick=()=>{const op=DOC.log.find(x=>x.id===b.dataset.id);if(op&&canRevert(op)){const inv=inverse(op);inv.rev=op.id;doOp(inv)}});
-}
-$('#chg').onclick=()=>{drawLog();$('#edl').showModal()};
-$('#edlx').onclick=()=>$('#edl').close();
-$('#edl').addEventListener('click',e=>{if(e.target===$('#edl'))$('#edl').close()});
+function paintChg(){}
 
 /* ---------- хранение: браузер + зашифрованный файл в репозитории ---------- */
-async function readLocal(){const s=ls.g('vol.d');if(!s)return null;try{return await decJSON(JSON.parse(s))}catch(e){return null}}
-const saveLocal=async()=>ls.s('vol.d',JSON.stringify(await encJSON({doc:DOC,pend:PEND})));
+async function readLocal(){const s=ls.g('vs.d');if(!s)return null;try{return await decJSON(JSON.parse(s))}catch(e){return null}}
+const saveLocal=async()=>ls.s('vs.d',JSON.stringify(await encJSON({doc:DOC,pend:PEND})));
 function syncSt(t,c){const e=$('#sync');e.className='sync '+(c||'');e.title=t;e.querySelector('span').textContent=t}
 // запасной путь к GitHub API через Cloudflare Worker на своём домене (xolchade.dev/gh/…).
 // Переключаемся на него, только если прямой запрос не дошёл и прокси действительно ответил от GitHub.
@@ -692,19 +677,20 @@ function syncSt(t,c){const e=$('#sync');e.className='sync '+(c||'');e.title=t;e.
     catch(e){clearTimeout(t);if(!can)throw e;const r=await viaProxy(u,o);via=true;ss.s('vol.ghvia','1');return r}
   };
 })();
-const api=()=>`https://api.github.com/repos/${SYNC.repo}/contents/${SYNC.path.replace(/[^/]+$/,'doc.enc.json')}`;
+const BRANCH='smart',DOCF='doc.smart.enc.json';
+const api=()=>`https://api.github.com/repos/${SYNC.repo}/contents/${SYNC.path.replace(/[^/]+$/,DOCF)}`;
 const hdr=()=>({Authorization:'Bearer '+SYNC.token,Accept:'application/vnd.github+json'});
 async function ghGet(){
-  const r=await fetch(api()+'?t='+Date.now(),{headers:hdr(),cache:'no-store'});
+  const r=await fetch(api()+'?ref='+BRANCH+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
   if(r.status===404&&r.headers.get('x-github-request-id'))return {sha:null,data:null};
   if(!r.ok)throw new Error(r.status===401?'токен GitHub недействителен или истёк':'GitHub '+r.status);
   const j=await r.json();return {sha:j.sha,data:await decJSON(JSON.parse(dec.decode(ub64(j.content.replace(/\n/g,'')))))};
 }
-const fresh=()=>({depts:structuredClone(RAW.depts),log:[]});
-function rebase(server){const base=server||fresh();if(!base.log)base.log=[];const ids=new Set(base.log.map(x=>x.id));
-  for(const op of PEND)if(!ids.has(op.id)&&applyOp(base,op))base.log.push(op);if(base.log.length>1500)base.log=base.log.slice(-1500);return base}
+const fresh=()=>({depts:structuredClone(RAW.depts),ids:[]});
+function rebase(server){const base=server||fresh();delete base.log;if(!base.ids)base.ids=[];const ids=new Set(base.ids);
+  for(const op of PEND)if(!ids.has(op.id)&&applyOp(base,op))base.ids.push(op.id);if(base.ids.length>300)base.ids=base.ids.slice(-300);return base}
 async function syncPull(){
-  if(RO){try{const d=await decJSON(await getJSON('doc.enc.json'));if(!same(d,DOC)){DOC=d;if(RENDERED)refresh()}}catch(e){}syncSt('Только просмотр','');return}
+  if(RO){try{const d=await decJSON(await getJSON(DOCF));if(!same(d,DOC)){DOC=d;if(RENDERED)refresh()}}catch(e){}syncSt('Только просмотр','');return}
   if(!SYNC){try{const o=await getJSON('sync.enc.json');SYNC=JSON.parse(dec.decode(await aesDec(SKEY,o.iv,o.ct)))}catch(e){SYNC=null}}
   if(!SYNC){syncSt('Только в этом браузере','bad');return}
   try{syncSt('Синхронизация…','busy');const {data}=await ghGet();const next=rebase(data),changed=!same(next,DOC);DOC=next;await saveLocal();
@@ -719,7 +705,7 @@ async function syncPush(){
     try{
       syncSt('Сохраняю…','busy');
       const {sha,data}=await ghGet();const next=rebase(data),sent=PEND.length;
-      const body={message:'volume: правки',content:b64(enc.encode(JSON.stringify(await encJSON(next))))};if(sha)body.sha=sha;
+      const body={message:'volume (smart): правки',branch:BRANCH,content:b64(enc.encode(JSON.stringify(await encJSON(next))))};if(sha)body.sha=sha;
       const r=await fetch(api(),{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify(body)});
       if(r.status===409||r.status===422){await new Promise(z=>setTimeout(z,600*(i+1)));continue}
       if(!r.ok)throw new Error(r.status===401?'токен GitHub недействителен или истёк':'GitHub '+r.status);
