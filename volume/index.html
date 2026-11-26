@@ -115,6 +115,14 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .n.d-op{background:var(--orange);color:var(--navy)}.n.d-op:hover{background:#DD5129}
 .n.d-oo{background:var(--lilac)}.n.d-oo:hover{background:#5636B5}
 .n.d-otis{background:var(--green);color:var(--navy)}.n.d-otis:hover{background:#38A982}
+.n.main.d-gr{background:var(--lime);color:var(--navy)}
+.n.main.d-gr:hover{background:#9FE869}
+.eph{color:var(--muted2)!important;font-weight:500!important;font-style:italic;opacity:.8}
+.binfo{margin:0 0 18px;display:grid;gap:8px;padding:14px 16px;border-radius:18px;background:var(--soft)}
+.binfo div{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:baseline}
+.binfo dt{font-size:13px;color:var(--muted2)}
+.binfo dd{margin:0;font-size:15px;line-height:1.4}
+@media (max-width:560px){.binfo div{grid-template-columns:1fr;gap:2px}}
 .n.addn{background:#fff;box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue);font-weight:600;font-size:14px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;border:0;opacity:.75}
 .n.addn:hover{opacity:1;background:var(--tint)}
 .n.addn .ic{width:15px;height:15px}
@@ -392,12 +400,13 @@ $('#logout').onclick=()=>{['vol.k','vol.u','vol.s','vol.tab'].forEach(ss.d);loca
 (async()=>{const k=ss.g('vol.k'),u=ss.g('vol.u'),s=ss.g('vol.s');if(k&&u&&(s||u==='guest')){try{await openApp(ub64(k),u,null,s?ub64(s):null)}catch(e){ss.d('vol.k')}}})();
 
 /* ---------- документ и операции правки: путь = место в данных отдела (P.0.b.1.t и т. п.) ---------- */
-const DEP=['op','oo','otis'],ABBR={op:'ОП',oo:'ОО',otis:'ОТиС'};
+const DEP_ALL=['op','oo','otis','gr'],ABBR={op:'ОП',oo:'ОО',otis:'ОТиС',gr:'GR'};
+let DEP=DEP_ALL;
 const getP=(o,p)=>p===''?o:p.split('.').reduce((x,k)=>x==null?x:x[k],o);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-let DD={};const rebuild=()=>{DD=DOC.depts};
+let DD={};const rebuild=()=>{DD=DOC.depts;DEP=DEP_ALL.filter(t=>DD[t])};
 /* редактируемый текст: E(вкладка, путь, тег, класс) */
-const E=(t,p,tag='span',cls='')=>{const v=getP(DD[t],p);if(typeof v!=='string')return '';return v.trim()?`<${tag}${cls?` class="${cls}"`:''} data-et="${t}" data-ek="${esc(p)}" data-o="${esc(v)}">${esc(v)}</${tag}>`:''};
+const E=(t,p,tag='span',cls='',ph='')=>{const v=getP(DD[t],p);if(typeof v!=='string')return '';return v.trim()?`<${tag}${cls?` class="${cls}"`:''} data-et="${t}" data-ek="${esc(p)}" data-o="${esc(v)}">${esc(v)}</${tag}>`:ph&&!RO?`<${tag} class="${cls} eph" data-et="${t}" data-ek="${esc(p)}" data-o="">${esc(ph)}</${tag}>`:''};
 function applyOp(doc,op){const D=doc.depts[op.t];if(!D)return false;
   if(op.k==='set'){const ks=op.p.split('.'),l=ks.pop(),o=getP(D,ks.join('.'));if(o==null||typeof o[l]!=='string')return false;o[l]=op.v;return true}
   if(op.k==='ins'){const a=getP(D,op.p);if(!Array.isArray(a))return false;op.i=Math.min(op.i,a.length);a.splice(op.i,0,structuredClone(op.val));return true}
@@ -431,25 +440,27 @@ const idOf=n=>n.k==='p'?`p${n.i}`:n.k==='b'?`b${n.i}-${n.j}`:n.k==='y'?`y${n.i}-
 let NODES=[];
 
 /* ---------- отрисовка ---------- */
-const TABS=[['all','Общий масштаб'],['op','ОП'],['oo','ОО'],['otis','ОТиС']];
+const TABS_ALL=[['all','Общий масштаб'],['op','ОП'],['oo','ОО'],['otis','ОТиС'],['gr','GR']];
 let ANIM=true,RENDERED=false;
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function render(){
   rebuild();
-  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" type="button" aria-selected="${k===TAB}" data-t="${k}">${l}</button>`).join('');
+  if(TAB!=='all'&&!DD[TAB])TAB='all';
+  $('#tabs').innerHTML=TABS_ALL.filter(([k])=>k==='all'||DD[k]).map(([k,l])=>`<button class="tab" role="tab" type="button" aria-selected="${k===TAB}" data-t="${k}">${l}</button>`).join('');
   $$('#tabs .tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
   TAB==='all'?renderAll():renderDept(TAB);
   paintChg();rewire();enterFx();
 }
 function setTab(t,open){if(t!==TAB){TAB=t;ANIM=true;ss.s('vol.tab',t);closePanel(true);render();scrollTo({top:0})}if(open)openNode(open)}
-const staffE=(t,lab)=>DD[t].staff?`<div class="staff">${lab?`<span class="sl">${esc(lab)}</span>`:''}<div><span>Факт</span>${E(t,'staff.fact','b')}</div><div><span>Потребность</span>${E(t,'staff.need','b')}</div></div>`:'';
+const staffE=(t,lab)=>DD[t].staff&&!(RO&&!(DD[t].staff.fact||'').trim()&&!(DD[t].staff.need||'').trim())?`<div class="staff">${lab?`<span class="sl">${esc(lab)}</span>`:''}<div><span>Факт</span>${E(t,'staff.fact','b','','—')}</div><div><span>Потребность</span>${E(t,'staff.need','b','','—')}</div></div>`:'';
 const num=v=>/^\d+$/.test((v||'').trim())?+v:null;
-const person=(t,i)=>`<div>${E(t,`people.${i}.0`,'span','r')}${E(t,`people.${i}.1`,'span','nm')}${E(t,`people.${i}.2`,'span','ps')}</div>`;
+const person=(t,i)=>DD[t].people[i]?`<div>${E(t,`people.${i}.0`,'span','r')}${E(t,`people.${i}.1`,'span','nm','указать ФИО')}${E(t,`people.${i}.2`,'span','ps')}</div>`:'';
+const lastP=t=>DD[t].people.length-1;
 const LEG=`<div><i class="m"></i><span>Этап работы</span></div><div><i class="s"></i><span>Направление или пункт — нажмите, чтобы открыть подробности</span></div><div><i class="x"></i><span>Выход с любой стадии, перерывы в расписании</span></div>`;
 
 function renderDept(t){
   const D=DD[t];document.title='Карта работы · '+ABBR[t];
-  $('#legend').innerHTML=LEG;$('#top').innerHTML=`<div class="who">${D.people.map((p,i)=>person(t,i)).join('')}${staffE(t,'Сотрудники отдела')}</div>`;
+  $('#legend').innerHTML=D.FLOW||D.P.some(p=>p.days)?LEG:LEG.slice(0,LEG.lastIndexOf('<div>'));$('#top').innerHTML=`<div class="who">${D.people.map((p,i)=>person(t,i)).join('')}${staffE(t,'Сотрудники отдела')}</div>`;
   $('#intro').innerHTML=`<p>${E(t,'lead')}</p>`;
   $('#ttl').innerHTML=E(t,'dept');
   NODES=nodesOf(t);
@@ -472,9 +483,9 @@ function renderAll(){
   const tot=DEP.map(t=>({t,D:DD[t],T:total(DD[t]),B:nDir(DD[t]),S:DD[t].P.length}));
   const sum=f=>tot.reduce((s,x)=>s+x[f],0),nRows=DD.oo.P.reduce((s,p)=>s+nRowsOf(p),0);
   $('#legend').innerHTML='<div><i class="m"></i><span>Отдел — нажмите, чтобы увидеть его этапы</span></div><div><i class="s"></i><span>Этап отдела — откроет его на карте отдела</span></div>';
-  $('#top').innerHTML=`<div class="who"><div>${E('oo','people.0.0','span','r')}${E('oo','people.0.1','span','nm')}${E('oo','people.0.2','span','ps')}</div>${DEP.map(t=>person(t,1)+staffE(t,'')).join('')}
+  $('#top').innerHTML=`<div class="who"><div>${E('oo','people.0.0','span','r')}${E('oo','people.0.1','span','nm')}${E('oo','people.0.2','span','ps')}</div>${DEP.map(t=>person(t,lastP(t))+staffE(t,'')).join('')}
     </div>`;
-  $('#intro').innerHTML=`<p>Совокупный объём работы трёх отделов лидерской программы. Подробная карта каждого отдела — во вкладках ОП, ОО и ОТиС.</p><div class="kp"><div><b>3</b><span>отдела</span></div><div><b>${sum('S')}</b><span>этапов работы</span></div><div><b>${sum('B')}</b><span>направлений</span></div><div><b>${nRows}</b><span>пунктов расписания программы</span></div><div><b>${sum('T')}</b><span>действий и задач</span></div>${(()=>{const f=DEP.map(t=>num(DD[t].staff&&DD[t].staff.fact)),n=DEP.map(t=>num(DD[t].staff&&DD[t].staff.need));return f.every(x=>x!=null)&&n.every(x=>x!=null)?`<div><b>${f.reduce((a,b)=>a+b,0)} / ${n.reduce((a,b)=>a+b,0)}</b><span>сотрудников: факт / потребность</span></div>`:''})()}</div>`;
+  $('#intro').innerHTML=`<p>Совокупный объём работы ${({3:'трёх',4:'четырёх',5:'пяти'})[DEP.length]||DEP.length} отделов лидерской программы. Подробная карта каждого отдела — во вкладках ${DEP.map(t=>ABBR[t]).join(', ').replace(/, ([^,]*)$/,' и $1')}.</p><div class="kp"><div><b>${DEP.length}</b><span>${plural(DEP.length,'отдел','отдела','отделов')}</span></div><div><b>${sum('S')}</b><span>этапов работы</span></div><div><b>${sum('B')}</b><span>направлений</span></div><div><b>${nRows}</b><span>пунктов расписания программы</span></div><div><b>${sum('T')}</b><span>действий и задач</span></div>${(()=>{const ok=DEP.filter(t=>DD[t].staff&&num(DD[t].staff.fact)!=null&&num(DD[t].staff.need)!=null);if(!ok.length)return '';const f=ok.reduce((a,t)=>a+num(DD[t].staff.fact),0),n=ok.reduce((a,t)=>a+num(DD[t].staff.need),0);return `<div><b>${f} / ${n}</b><span>сотрудников${ok.length<DEP.length?' '+ok.map(t=>ABBR[t]).join(', '):''}: факт / потребность</span></div>`})()}</div>`;
   $('#ttl').textContent='Программа по трудоустройству «100 Лидеров»';
   NODES=[];tot.forEach(({t,D})=>{NODES.push({k:'d',t});D.P.forEach((p,i)=>NODES.push({k:'g',t,i}))});
   $('#rows').innerHTML=tot.map(({t,D})=>{const L=[],R=[],hasDay=D.P.some(p=>p.days);D.P.forEach((p,i)=>(hasDay?(p.days?R:L):(i%2?R:L)).push(i));
@@ -562,7 +573,8 @@ function body(n){
     if(b.flow)return {crumb:p.t,html:head+`<h3>Путь лида по стадиям</h3><div class="links">${D.FLOW.map((s,x)=>go(`s${x}`,`<span class="num">${x+1}</span>${esc(s.t)}`,null,'w')).join('')}${go('x','Отказ, самоотказ и другие выходы',null,'g')}</div>`};
     const others=D.P.map((q,i2)=>q.b&&i2!==n.i?`<option value="${i2}">${esc(q.t)}</option>`:'').join('');
     const tools=`<div class="btools"><label>Перенести в этап <select id="mvsel"><option value="">— выберите —</option>${others}</select></label><button class="rm" id="delb" type="button">Удалить блок</button></div>`;
-    return {crumb:p.t,html:head+items(t,bp+'.items',b.items,true)
+    const info=b.info&&b.info.length?`<dl class="binfo">${b.info.map((x,k)=>`<div><dt>${esc(x[0])}</dt><dd>${E(t,`${bp}.info.${k}.1`)}</dd></div>`).join('')}</dl>`:'';
+    return {crumb:p.t,html:head+info+items(t,bp+'.items',b.items,true)
       +(b.contacts?`<h3>Контакты подразделений</h3><ul class="list">${b.contacts.map((x,k)=>`<li>${ic('check')}<div>${E(t,`${bp}.contacts.${k}.0`,'span','t')}${x[1]?E(t,`${bp}.contacts.${k}.1`,'span','d'):''}</div></li>`).join('')}</ul>`:'')
       +(b.note!=null?E(t,bp+'.note','span','note'):'')+tools}}
   if(n.k==='r'){const d=D.P[n.i].days[n.j],r=d.day[n.q],rp=`P.${n.i}.days.${n.j}.day.${n.q}`;
@@ -627,11 +639,11 @@ $('#pb').addEventListener('scroll',()=>{if(!editing)pen.classList.remove('on')})
 pen.addEventListener('pointerover',()=>clearTimeout(hideT));
 pen.addEventListener('click',()=>{if(target&&!RO)startEdit(target)});
 function startEdit(el){
-  editing=el;pen.classList.remove('on');const before=el.textContent;
+  editing=el;pen.classList.remove('on');const ph=el.classList.contains('eph')?el.textContent:null;if(ph!=null)el.textContent='';const before=el.textContent;
   try{el.contentEditable='plaintext-only'}catch(e){}if(el.contentEditable!=='plaintext-only')el.contentEditable='true';
   el.classList.add('editing');el.focus();const sel=getSelection(),r=document.createRange();r.selectNodeContents(el);sel.removeAllRanges();sel.addRange(r);
   const done=save=>{el.removeEventListener('keydown',kd);el.removeEventListener('blur',bl);el.contentEditable='false';el.classList.remove('editing');editing=null;
-    const v=el.textContent.replace(/\s+/g,' ').trim();if(!save||v===before.trim()){el.textContent=before;return}
+    const v=el.textContent.replace(/\s+/g,' ').trim();if(!save||v===before.trim()){el.textContent=ph!=null?ph:before;return}
     setEdit(el.dataset.et,el.dataset.ek,v,el.dataset.o)};
   const kd=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();el.blur()}else if(e.key==='Escape'){e.preventDefault();done(false)}};
   const bl=()=>done(true);el.addEventListener('keydown',kd);el.addEventListener('blur',bl);
